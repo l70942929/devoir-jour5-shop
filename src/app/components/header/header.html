@@ -1,0 +1,21 @@
+<header>
+  <!-- Logo -->
+  <a href="#"  (click)="closeMenu()">Shop</a>
+
+  <!-- Bouton Burger -->
+  <button class="burger" (click)="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- Navigation -->
+  <nav class="navbar" [class.open]="isMenuOpen">
+    <ul>
+      <li><a routerLink="/" (click)="closeMenu()">Accueil</a></li>
+      <li><a routerLink="/services" (click)="closeMenu()">Services</a></li>
+      <li><a routerLink="/about" (click)="closeMenu()">À propos</a></li>
+      <li><a routerLink="/contact" (click)="closeMenu()">Contact</a></li>
+    </ul>
+  </nav>
+</header>

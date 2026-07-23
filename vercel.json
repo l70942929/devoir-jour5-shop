@@ -1,0 +1,11 @@
+{
+    "buildCommand" :"npm run build",
+    "outputDirectory": "dist/shop-app/browser",
+
+    "rewrites":[ 
+        {
+            "source": "/(.*)",
+            "destination": "/index.html"
+        }
+    ]
+}

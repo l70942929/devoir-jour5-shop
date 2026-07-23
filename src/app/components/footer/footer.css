@@ -1,0 +1,15 @@
+footer {
+  background-color:   #059669;
+  height: 80px;
+  font-weight: bold;
+  color: white;
+}
+ 
+.footer-content {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-transform: uppercase;
+  font-size: 1.5rem;
+}
