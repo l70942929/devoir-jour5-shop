@@ -1,20 +1,54 @@
-.product-list{
-    grid-template-columns: repeat(3 , 1fr);
-   display: grid;
+/* --- PRODUCT-LIST CONTAINER --- */
+.product-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    justify-items: center;
+    align-items: stretch;
+    width: 100%;
+    box-sizing: border-box;
 }
 
+/* --- RESPONSIVE PRODUCT-LIST --- */
 
-
-
-
-@media (max-width: 768px) {
-    .product-list{
-    grid-template-columns: repeat(2 , 1fr);
+/* Tablette - 2 colonnes */
+@media (max-width: 992px) {
+    .product-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        padding: 16px;
+        max-width: 800px;
+    }
 }
+
+/* Mobile - 2 colonnes */
+@media (max-width: 600px) {
+    .product-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        padding: 10px;
+        max-width: 100%;
+    }
 }
 
-@media (max-width: 480px) {
-    .product-list{
-    grid-template-columns: repeat(2 , 1fr);
+/* Petit mobile - 2 colonnes compact */
+@media (max-width: 400px) {
+    .product-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        padding: 8px;
+    }
 }
+
+/* Très petit mobile - 1 colonne */
+@media (max-width: 320px) {
+    .product-list {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 12px;
+        max-width: 300px;
+    }
 }

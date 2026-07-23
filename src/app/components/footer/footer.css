@@ -1,18 +1,39 @@
+/* Reset des marges par défaut */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- FOOTER --- */
 footer {
-  background-color:   #059669;
-  height:100px;
+  background-color: #059669;
+  height: 100px;
   font-weight: bold;
   color: white;
   width: 100%;
-  
-  
+  margin: 0;
+  padding: 0;
+  display: block;
+  position: relative;
+  /* Supprimer position: relative; left: 0; right: 0; car inutiles */
 }
 
-:host{
+/* Pour Angular : s'assurer que le composant prend toute la largeur */
+:host {
   display: block;
   width: 100%;
+  margin: 0;
+  padding: 0;
 }
- 
+
 .footer-content {
   height: 100%;
   display: flex;
@@ -20,4 +41,51 @@ footer {
   align-items: center;
   text-transform: uppercase;
   font-size: 1.5rem;
+  margin: 0;
+  padding: 0 20px; /* Ajout d'un padding pour les petits écrans */
+  width: 100%;
+}
+
+.footer-content p {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+/* --- RESPONSIVE FOOTER --- */
+
+/* Tablette */
+@media (max-width: 768px) {
+  footer {
+    height: 80px;
+  }
+  
+  .footer-content {
+    font-size: 1.2rem;
+    padding: 0 16px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  footer {
+    height: 60px;
+  }
+  
+  .footer-content {
+    font-size: 0.9rem;
+    padding: 0 12px;
+  }
+}
+
+/* Très petit mobile */
+@media (max-width: 360px) {
+  footer {
+    height: 50px;
+  }
+  
+  .footer-content {
+    font-size: 0.75rem;
+    padding: 0 10px;
+  }
 }
