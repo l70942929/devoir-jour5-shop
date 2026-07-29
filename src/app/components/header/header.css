@@ -1,73 +1,55 @@
-/* --- RESET GLOBAL --- */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* ============================================
+   HEADER
+   ============================================ */
 
-html, body {
-  width: 100%;
-  overflow-x: hidden;
-  margin: 0;
-  padding: 0;
-  min-height: 100vh;
-}
-
-/* --- CONTENEUR PRINCIPAL --- */
-:host {
-  display: block;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-}
-
-/* --- HEADER PRINCIPAL --- */
 header {
-  background-color: #059669;
-  height: 80px;
-  color: white;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   width: 100%;
-  z-index: 1000;
+  height: 80px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box; /*pour que le contenu reste dans la boite*/
+  background-color: #059669;
+  color: white;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   position: fixed;
-  top: 0;
   left: 0;
-  right: 0;
-  padding: 0 20px;
-  margin: 0;
+  top: 0;
+  z-index: 900;
+ 
 }
 
-/* --- LOGO --- */
+
+/* ============================================
+   LOGO
+   ============================================ */
+
 header > a {
-  text-decoration: none;
   color: white;
-  font-weight: bold;
+  text-decoration: none;
   font-size: 2rem;
-  transition: opacity 0.3s ease;
-  padding: 8px 18px;
+  font-weight: bold;
   white-space: nowrap;
-  order: 1;
 }
 
-header > a:hover {
-  opacity: 0.8;
-}
 
-/* --- BOUTON BURGER --- */
+/* ============================================
+   BOUTON BURGER
+   ============================================ */
+
 .burger {
   display: none;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
   gap: 5px;
-  cursor: pointer;
+  width: 45px;
+  height: 45px;
   padding: 10px;
-  background: none;
+  cursor: pointer;
+  background: transparent;
   border: none;
-  z-index: 1001;
-  margin: 0;
-  order: 3;
 }
 
 .burger span {
@@ -79,190 +61,211 @@ header > a:hover {
   transition: all 0.3s ease;
 }
 
-/* --- MENU DE NAVIGATION --- */
+
+/* ============================================
+   NAVIGATION DESKTOP
+   ============================================ */
+
 .navbar {
-  order: 2;
+  margin: 0;
+  padding: 0;
 }
 
 .navbar ul {
-  list-style: none;
   display: flex;
+  align-items: center;
   gap: 30px;
+  list-style: none;
   margin: 0;
   padding: 0;
-  align-items: center;
+}
+
+.navbar ul li {
+  margin: 0;
+  padding: 0;
 }
 
 .navbar ul li a {
+  display: block;
+  color: white;
+  text-decoration: none;
   font-size: 1.5rem;
   font-weight: bold;
   padding: 8px 18px;
   border-radius: 6px;
-  transition: background-color 0.3s ease;
-  cursor: pointer;
-  white-space: nowrap;
-  text-decoration: none;
-  color: white;
+  transition: background-color 0.3s ease,color 0.3s ease;
 }
 
 .navbar ul li a:hover {
   background-color: rgba(255, 255, 255, 0.2);
 }
 
-/* --- VERSION DESKTOP --- */
+
+/* ============================================
+   DESKTOP
+   ============================================ */
+
 @media (min-width: 769px) {
   .navbar {
-    display: block !important;
+    display: block;
   }
-  
+
   .burger {
-    display: none !important;
+    display: none;
   }
+
 }
 
-/* --- VERSION MOBILE (max-width: 768px) --- */
+
+/* ============================================
+   MOBILE
+   ============================================ */
+
 @media (max-width: 768px) {
+
+  /* Header mobile */
+
   header {
     height: 70px;
     padding: 0 15px;
   }
 
+
+  /* Logo */
+
   header > a {
     font-size: 1.5rem;
-    padding: 8px 12px;
   }
+
+
+  /* Bouton burger */
 
   .burger {
     display: flex;
   }
 
+
+  /* Menu mobile fermé */
+
   .navbar {
     display: none;
-    position: fixed;
+
+    position: absolute;
+
     top: 70px;
     left: 0;
+
     width: 100%;
-    background-color: rgba(5, 150, 105, 0.98);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    padding: 20px 0;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-    animation: slideDown 0.3s ease forwards;
-    margin: 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+    background-color: #059669;
+
+    padding: 0;
+
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
   }
+
+
+  /* Menu mobile ouvert */
 
   .navbar.open {
     display: block;
   }
 
+
+  /* Liste */
+
   .navbar ul {
+    display: flex;
+
     flex-direction: column;
-    gap: 5px;
-    padding: 0 20px;
+
+    gap: 0;
+
     width: 100%;
+
+    margin: 0;
+    padding: 0;
   }
+
+
+  /* Chaque élément */
 
   .navbar ul li {
     width: 100%;
+
+    margin: 0;
+    padding: 0;
+
     text-align: center;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
   }
+
+
+  /* Supprime la ligne du dernier lien */
+
+  .navbar ul li:last-child {
+    border-bottom: none;
+  }
+
+
+  /* Liens du menu mobile */
 
   .navbar ul li a {
     display: block;
-    padding: 14px 16px;
-    font-size: 1.2rem;
-    border-radius: 8px;
-    transition: background-color 0.3s ease;
+
     width: 100%;
-    text-align: center;
+
+    padding: 16px 20px;
+
+    color: white;
+
+    font-size: 1.1rem;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    border-radius: 0;
+
+    transition:
+      background-color 0.3s ease,
+      padding-left 0.3s ease;
   }
+
+
+  /* Effet au survol */
 
   .navbar ul li a:hover {
-    background-color: rgba(255, 255, 255, 0.15);
+    background-color: rgba(255, 255, 255, 0.12);
+
+    padding-left: 25px;
   }
+
 }
 
-/* --- PETITS ÉCRANS (max-width: 480px) --- */
+
+/* ============================================
+   PETIT MOBILE
+   ============================================ */
+
 @media (max-width: 480px) {
+
   header {
-    height: 60px;
-    padding: 0 10px;
+    height: 65px;
+    padding: 0 12px;
   }
 
   header > a {
-    font-size: 1.2rem;
-    padding: 6px 10px;
+    font-size: 1.3rem;
   }
 
   .navbar {
-    top: 60px;
-    padding: 15px 0;
-  }
-
-  .burger span {
-    width: 24px;
-    height: 2.5px;
-  }
-
-  .burger {
-    padding: 8px;
-    gap: 4px;
+    top: 65px;
   }
 
   .navbar ul li a {
+    padding: 14px 15px;
     font-size: 1rem;
-    padding: 12px 14px;
   }
-}
 
-/* --- ANIMATION DU MENU --- */
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* --- CONTENU PRINCIPAL - CORRIGÉ --- */
-main {
-  padding-top: 80px; /* Correspond EXACTEMENT à la hauteur du header */
-  min-height: 100vh;
-  width: 100%;
-  margin: 0;
-  padding-left: 0;
-  padding-right: 0;
-  background-color: #f5f5f5; /* Optionnel, pour voir la différence */
-}
-
-/* Conteneur interne pour le contenu */
-main .container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 20px;
-  width: 100%;
-}
-
-@media (max-width: 768px) {
-  main {
-    padding-top: 70px; /* Correspond à la hauteur du header en mobile */
-  }
-  
-  main .container {
-    padding: 15px;
-  }
-}
-
-@media (max-width: 480px) {
-  main {
-    padding-top: 60px; /* Correspond à la hauteur du header en petit mobile */
-  }
-  
-  main .container {
-    padding: 10px;
-  }
 }

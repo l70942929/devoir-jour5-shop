@@ -1,8 +1,17 @@
 export interface Product {
     id: number;
     name: string;
-    price: number;
-    image: string;
+    description: string;
+    soldPrice: number;
+    regularPrice:number;
+    imageUrl: string;
+    createdAt: Date;
+    updatedAt?: Date;     //le ?= optionnel ie facultative
+    categories: string[]; //tableau de strings
+     
+
+   
+    
 }
 
 

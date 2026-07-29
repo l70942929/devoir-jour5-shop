@@ -1,1 +1,11 @@
-
+/* --- APP COMPONENT --- */
+:host {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 100vh !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: #f9fafb !important;
+}
