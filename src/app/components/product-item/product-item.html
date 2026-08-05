@@ -1,13 +1,15 @@
-<a class="product-item" href="#">
-  <div class="product-image">
-    <img src="assets/images/products/ROBE.jpg" alt="Produit 1">
-  </div>
- 
-  <div class="product-details">
-    <h2 class="product-name">Robe pour femme</h2>
-    <div class="price-container">
-      <h3 class="old-price">39,99 €</h3>
-      <h3 class="product-price">29,99 €</h3>
-    </div>
-  </div>
-</a>
+ <div class="product-card" (click)="onProductClick()">
+            <img [src]="product().imageUrl" [alt]="product().name">
+            <h3>{{product().name | uppercase}}</h3>
+            <p>{{product().description}}</p>
+            <p class="categories">
+                Categories : {{product().categories | json}}
+            </p>
+            <p class="price">  
+                <span class="sold">{{ formatPrice (product().soldPrice) }}</span>
+                <span class="regular">{{ formatPrice (product().regularPrice)  }}</span>
+            </p>
+            <p class="date">
+                Ajoute le {{ product().createdAt | date: 'dd/MM/yyyy'}}
+            </p>
+        </div>

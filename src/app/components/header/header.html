@@ -2,20 +2,30 @@
   <!-- Logo -->
   <a href="#" (click)="closeMenu()">Shop</a>
 
-  <!-- Bouton Burger -->
-  <button class="burger" (click)="toggleMenu()">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
-
   <!-- Navigation -->
   <nav class="navbar" [class.open]="isMenuOpen">
     <ul>
-      <li><a routerLink="/" (click)="closeMenu()">Accueil</a></li>
-      <li><a routerLink="/services" (click)="closeMenu()">Services</a></li>
-      <li><a routerLink="/about" (click)="closeMenu()">À propos</a></li>
-      <li><a routerLink="/contact" (click)="closeMenu()">Contact</a></li>
+      <li><a href="#" (click)="closeMenu()">Accueil</a></li>
+      <li><a href="#" (click)="closeMenu()">Services</a></li>
+      <li><a href="#" (click)="closeMenu()">À propos</a></li>
+      <li><a href="#" (click)="closeMenu()">Contact</a></li>
     </ul>
   </nav>
+
+  <div class="header-actions">
+    <div class="favorites" (click)="goToFavorites()" title="Voir les favoris">
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 21s-7.5-4.8-10-8.1C-0.5 8.4 3 4 7 4c2.1 0 3.7 1.1 5 2.5C13.3 5.1 14.9 4 17 4c4 0 7.5 4.4 5 8.9C19.5 16.2 12 21 12 21z" fill="currentColor" />
+      </svg>
+      <span class="label">Favoris</span>
+      <span class="badge">{{ favoritesCount() }}</span>
+    </div>
+
+    <!-- Bouton Burger -->
+    <button class="burger" (click)="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
 </header>

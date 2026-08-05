@@ -1,7 +1,3 @@
-/* ============================================
-   HEADER
-   ============================================ */
-
 header {
   width: 100%;
   height: 80px;
@@ -9,62 +5,48 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  box-sizing: border-box; /*pour que le contenu reste dans la boite*/
-  background-color: #059669;
+  box-sizing: border-box;
+  background: #059669;
   color: white;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 900;
- 
+  inset: 0 0 auto;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
-
-/* ============================================
-   LOGO
-   ============================================ */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 
 header > a {
   color: white;
   text-decoration: none;
   font-size: 2rem;
-  font-weight: bold;
+  font-weight: 800;
   white-space: nowrap;
 }
-
-
-/* ============================================
-   BOUTON BURGER
-   ============================================ */
 
 .burger {
   display: none;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
   gap: 5px;
-  width: 45px;
-  height: 45px;
-  padding: 10px;
-  cursor: pointer;
+  width: 42px;
+  height: 42px;
+  padding: 8px;
   background: transparent;
   border: none;
+  cursor: pointer;
 }
 
 .burger span {
-  display: block;
   width: 28px;
   height: 3px;
-  background-color: white;
-  border-radius: 3px;
-  transition: all 0.3s ease;
+  background: white;
+  border-radius: 999px;
 }
-
-
-/* ============================================
-   NAVIGATION DESKTOP
-   ============================================ */
 
 .navbar {
   margin: 0;
@@ -74,13 +56,8 @@ header > a {
 .navbar ul {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: 28px;
   list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.navbar ul li {
   margin: 0;
   padding: 0;
 }
@@ -90,166 +67,90 @@ header > a {
   color: white;
   text-decoration: none;
   font-size: 1.5rem;
-  font-weight: bold;
-  padding: 8px 18px;
-  border-radius: 6px;
-  transition: background-color 0.3s ease,color 0.3s ease;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: background-color 0.25s ease;
 }
 
 .navbar ul li a:hover {
-  background-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255,255,255,0.18);
+ 
 }
-
-
-/* ============================================
-   DESKTOP
-   ============================================ */
 
 @media (min-width: 769px) {
   .navbar {
     display: block;
   }
-
-  .burger {
-    display: none;
-  }
-
 }
 
-
-/* ============================================
-   MOBILE
-   ============================================ */
-
 @media (max-width: 768px) {
-
-  /* Header mobile */
-
   header {
     height: 70px;
-    padding: 0 15px;
+    padding: 0 16px;
   }
-
-
-  /* Logo */
 
   header > a {
     font-size: 1.5rem;
   }
 
-
-  /* Bouton burger */
+  .header-actions {
+    gap: 10px;
+  }
 
   .burger {
     display: flex;
   }
 
-
-  /* Menu mobile fermé */
-
   .navbar {
     display: none;
-
     position: absolute;
-
-    top: 70px;
-    left: 0;
-
+    inset: 70px 0 auto 0;
     width: 100%;
-
-    background-color: #059669;
-
-    padding: 0;
-
-    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+    background: #059669;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.16);
   }
-
-
-  /* Menu mobile ouvert */
 
   .navbar.open {
     display: block;
   }
 
-
-  /* Liste */
-
   .navbar ul {
-    display: flex;
-
     flex-direction: column;
-
     gap: 0;
-
-    width: 100%;
-
-    margin: 0;
-    padding: 0;
   }
-
-
-  /* Chaque élément */
 
   .navbar ul li {
     width: 100%;
-
-    margin: 0;
-    padding: 0;
-
-    text-align: center;
-
-    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
   }
-
-
-  /* Supprime la ligne du dernier lien */
 
   .navbar ul li:last-child {
     border-bottom: none;
   }
 
-
-  /* Liens du menu mobile */
-
   .navbar ul li a {
     display: block;
-
     width: 100%;
-
-    padding: 16px 20px;
-
-    color: white;
-
+    padding: 8px 16px;
     font-size: 1.1rem;
     font-weight: 600;
-
-    text-decoration: none;
-
     border-radius: 0;
-
-    transition:
-      background-color 0.3s ease,
-      padding-left 0.3s ease;
+    transition: background-color 0.25s ease, padding-left 0.25s ease;
   }
-
-
-  /* Effet au survol */
 
   .navbar ul li a:hover {
-    background-color: rgba(255, 255, 255, 0.12);
-
-    padding-left: 25px;
+    background: rgba(255,255,255,0.12);
+    padding-left: 24px;
+    width: 100%;
   }
-
 }
-
 
 /* ============================================
    PETIT MOBILE
    ============================================ */
 
 @media (max-width: 480px) {
-
   header {
     height: 65px;
     padding: 0 12px;
@@ -259,13 +160,72 @@ header > a {
     font-size: 1.3rem;
   }
 
+  .header-actions {
+    gap: 8px;
+  }
+
   .navbar {
     top: 65px;
   }
 
   .navbar ul li a {
-    padding: 14px 15px;
+    display: block;
+    width: 100%;
+    padding: 8px 15px;
     font-size: 1rem;
+    line-height: 1.2;
   }
+}
 
+/* ============================================
+   FAVORITES ACTION
+   ============================================ */
+.favorites{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color: white;
+  background: rgba(255,255,255,0.12);
+  padding:8px 12px;
+  border-radius: 999px;
+  font-weight:600;
+  cursor:pointer;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.favorites:hover{
+  background: rgba(255,255,255,0.2);
+  transform: translateY(-1px);
+}
+
+.favorites svg,
+.favorites .icon-sm {
+  width: 16px;
+  height: 16px;
+  display:inline-block;
+  fill: currentColor;
+}
+
+.favorites .badge{
+  min-width:24px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:3px 7px;
+  background: var(--surface, #fff);
+  color: var(--accent, #059669);
+  border-radius: 999px;
+  font-weight:700;
+  font-size:0.85rem;
+  box-shadow: var(--card-shadow, 0 6px 18px rgba(2,6,23,0.06));
+}
+
+.favorites .label{
+  display:inline-block;
+  white-space:nowrap;
+  font-size:0.95rem;
+}
+
+@media (max-width: 640px){
+  .favorites .label{display:none}
 }

@@ -1,0 +1,28 @@
+<div class="modal-product-view-overlay" (click)="onCloseClick()"></div>
+<div class="modal-product-view-container" (click)="$event.stopPropagation()">
+        <div class="modal-product-view-image">
+                <img [src]="product()?.imageUrl" [alt]="product()?.name">
+        </div>
+        <div class="modal-product-view-details">
+                <div class="details-top">
+                    <h2>{{ product()?.name}}</h2>
+                    <p class="description">{{product()?.description}}</p>
+                    <div class="price">
+                            <h4 class="sold">{{ formatPrice (product()?.soldPrice)}}</h4>
+                            <h4 class="regular">{{ formatPrice (product()?.regularPrice)}}</h4>
+                    </div>
+                    <p class="meta">Créé le {{product()?.createdAt | date: 'dd/MM/yyyy'}}</p>
+                </div>
+
+                <div class="modal-actions" role="group" aria-label="Actions produit">
+                    <button class="btn btn-favorite" (click)="onAddToFavorites()" aria-label="Ajouter aux favoris">
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M12 21s-7.5-4.8-10-8.1C-0.5 8.4 3 4 7 4c2.1 0 3.7 1.1 5 2.5C13.3 5.1 14.9 4 17 4c4 0 7.5 4.4 5 8.9C19.5 16.2 12 21 12 21z" fill="currentColor"/>
+                        </svg>
+                        Ajouter aux favoris
+                    </button>
+
+                    <button class="btn btn-close" (click)="onCloseClick()" aria-label="Fermer la fenêtre">Fermer</button>
+                </div>
+        </div>
+</div>

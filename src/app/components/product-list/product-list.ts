@@ -1,13 +1,12 @@
-import { Component, signal } from '@angular/core';
+import { Component, output, signal } from '@angular/core';
 import { Product } from '../../models/product';
-import { UpperCasePipe } from '@angular/common';
-import { DatePipe } from '@angular/common';
-import { JsonPipe } from '@angular/common';
+import { ProductItem } from '../product-item/product-item';
+import { ModalProductView } from '../modal-product-view/modal-product-view';
 
 
 @Component({
   selector: 'app-product-list',
-  imports: [ UpperCasePipe, DatePipe, JsonPipe],
+  imports: [ ProductItem, ModalProductView],
   templateUrl: './product-list.html',
   styleUrl: './product-list.css',
 })
@@ -103,7 +102,38 @@ export class ProductList {
     },
   ]);
 
-  formatPrice (price : number) :string{
+ 
+
+
+  //etat du modal
+  isDisplayModal=signal(false);
+  modalProduct=signal<Product | undefined>(undefined)
+
+
+  //methode appelle quand un produit est cliquee
+  onDisplayProductViewModal(product: Product){
+    this.modalProduct.set(product);
+    this.isDisplayModal.set(true);
+  }
+
+  // output pour notifier le parent (Container) qu'un favoris a ete ajoute
+  favoriteAdded = output<Product>();
+
+
+  //methode appele quand le modal demande a etre fermer
+  onCloseModal(){
+    this.isDisplayModal.set(false)
+    this.modalProduct.set(undefined)
+  }
+
+  //Methode  appelevquand le modal ajoute aux favoris
+  onFavoriteAdded( product: Product){
+    console.log('Favori ajoute :' , product.name);
+    this.favoriteAdded.emit(product);
+  }
+
+ 
+}
+export function formatPrice (price : number) :string{
     return price + ' FCFA '
   }
-}

@@ -1,3 +1,22 @@
-<app-header></app-header>
-<app-container></app-container>
+<app-header [favoritesCount]="favoritesCount()"></app-header>
+<main class="page-main">
+  <app-container (favoriteAdd)="onFavoriteAdded($event)"></app-container>
+
+  @if (favorites().length > 0) {
+    <section class="favorites-section">
+      <h2>Produits favoris</h2>
+      <div class="favorites-grid">
+        @for (product of favorites(); track product.id) {
+          <article class="favorite-card">
+            <img [src]="product.imageUrl" [alt]="product.name">
+            <div class="favorite-card-body">
+              <h3>{{ product.name }}</h3>
+              <span class="favorite-price">{{ formatPrice(product.soldPrice) }}</span>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+  }
+</main>
 <app-footer></app-footer>

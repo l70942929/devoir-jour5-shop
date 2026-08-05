@@ -1,19 +1,14 @@
 <div class="product-list">
-    @for (product of products(); track product.id) {
-        <div class="product-card">
-            <img [src]="product.imageUrl" [alt]="product.name">
-            <h3>{{product.name | uppercase}}</h3>
-            <p>{{product.description}}</p>
-            <p class="categories">
-                Categories : {{product.categories | json}}
-            </p>
-            <p class="price">  
-                <span class="sold">{{ formatPrice (product.soldPrice) }}</span>
-                <span class="regular">{{ formatPrice (product.regularPrice)  }}</span>
-            </p>
-            <p class="date">
-                Ajoute le {{ product.createdAt | date: 'dd/MM/yyyy'}}
-            </p>
-        </div>
+    @for (product of products(); track product.id){
+       <app-product-item [product]="product" (displayProductViewModal)="onDisplayProductViewModal ($event)">
+       </app-product-item>
     }
 </div>
+
+@if (isDisplayModal() && modalProduct()) {
+    <app-modal-product-view  
+         [product]="modalProduct()" (close)="onCloseModal()" (favoriteAdded)="onFavoriteAdded($event)"></app-modal-product-view>
+}
+
+
+

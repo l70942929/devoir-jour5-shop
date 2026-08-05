@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-header',
@@ -15,4 +15,11 @@ export class Header {
   closeMenu() {
     this.isMenuOpen = false; //permet lorsquon clique sur un lien sa le reste disparait
 }
+
+  favoritesCount = input<number>();
+
+  goToFavorites(){
+    // placeholder: add navigation to favorites page if needed
+    this.closeMenu();
+  }
 }
